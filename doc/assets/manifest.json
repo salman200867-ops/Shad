@@ -1,0 +1,620 @@
+[
+ {
+  "asset": "crops/prc_card.png",
+  "size": [
+   1700,
+   1663
+  ],
+  "drive_file": "Csno.51 Property card online.pdf",
+  "drive_link": "https://drive.google.com/file/d/1zb_QeUYrWofWsqNXHn-CwYGGm9Vc0ptN/view",
+  "page": 2,
+  "extracted_text": "SURVEY REGISTER FOR THE MUMBAI CITY | C.S. 51 Byculla | 58.53 Sq.m | Tenure LH | CRR 7691 (3-4-6) | Govt. LEASE DT.31-7-1875 COMMENCING FROM 1-5-1874 TERM 99 YRS | HAFIZABIBI WIFE OF MAHOMED YUSUF (Holder) | DEED OF GIFT DT.30-5-1938 | digitally signed 30/07/2025",
+  "scene": "S2 lease / S6 holder today",
+  "highlights": [
+   {
+    "name": "area",
+    "box": [
+     0.6319,
+     0.2169,
+     0.7153,
+     0.2811
+    ]
+   },
+   {
+    "name": "rent",
+    "box": [
+     0.0833,
+     0.5201,
+     0.2639,
+     0.5542
+    ]
+   },
+   {
+    "name": "lease",
+    "box": [
+     0.2014,
+     0.7028,
+     0.5972,
+     0.739
+    ]
+   },
+   {
+    "name": "holder",
+    "box": [
+     0.0208,
+     0.7932,
+     0.3611,
+     0.8293
+    ]
+   },
+   {
+    "name": "gift1938",
+    "box": [
+     0.4583,
+     0.7932,
+     0.8819,
+     0.8293
+    ]
+   },
+   {
+    "name": "signed",
+    "box": [
+     0.0069,
+     0.9598,
+     0.5,
+     0.996
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/prc_certified.png",
+  "size": [
+   1200,
+   856
+  ],
+  "drive_file": "PRC 51 Single.pdf",
+  "drive_link": "https://drive.google.com/file/d/1BZPNLyqEr-HerSOG9Wp8-mz4p3i44P4Z/view",
+  "page": 1,
+  "extracted_text": "Certified true copy of C.S. Register extract, C.S. 51 Byculla, LEASE HOLD; \"LEASE DT.31-1-1875 COMMENCING FROM 1-5-1874 FOR 99 YRS\" (OCR of faded scan); City Survey seal 12 NOV 2008",
+  "scene": "S2 texture card",
+  "highlights": [],
+  "verification": "VERIFIED against original document — used as background texture; lease-deed date on this faded copy reads 31-1-1875 vs 31-7-1875 on the digital card"
+ },
+ {
+  "asset": "crops/collector_head.png",
+  "size": [
+   1593,
+   363
+  ],
+  "drive_file": "Inspection Report 30:09:2024 collector .pdf",
+  "drive_link": "https://drive.google.com/file/d/1l407nwXTxqbYPBiL3r1zg-fi-U-fOUYt/view",
+  "page": 1,
+  "extracted_text": "स्थळपहाणी अहवाल | दिनांक 30/9/2024 | विषय- जमीन मुंबई शहर, भायखळा महसूल विभागातील भूकर क्रमांक 22 व 51 या शासकीय भाडेपट्याच्या मिळकतीवरील असलेल्या अतिक्रमणाबाबत",
+  "scene": "S3 collector report",
+  "highlights": [
+   {
+    "name": "date",
+    "box": [
+     0.5638,
+     0.0667,
+     0.8191,
+     0.3333
+    ]
+   },
+   {
+    "name": "subject",
+    "box": [
+     0.2447,
+     0.6667,
+     0.8404,
+     0.98
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/collector_para.png",
+  "size": [
+   1319,
+   285
+  ],
+  "drive_file": "Inspection Report 30:09:2024 collector .pdf",
+  "drive_link": "https://drive.google.com/file/d/1l407nwXTxqbYPBiL3r1zg-fi-U-fOUYt/view",
+  "page": 2,
+  "extracted_text": "तसेच भूकर क्रमांक 51 क्षेत्र 58.42 चौ.मी. ही जमीन शासनाने दिनांक 31/7/1875 रोजीचे भाडेपट्टा कराराने दिनांक 01/05/1874 पासून 99 वर्षाकरिता भाडेपट्याने Afizabibi Wife Of Mahomed Yusuf यांना दिली होती. त्याची मुदत दिनांक 30/4/1973 रोजी संपलेली आहे. ...",
+  "scene": "S3 collector report",
+  "highlights": [
+   {
+    "name": "from1874",
+    "box": [
+     0.25,
+     0.2627,
+     0.8214,
+     0.4492
+    ]
+   },
+   {
+    "name": "expired",
+    "box": [
+     0.1964,
+     0.4407,
+     0.6726,
+     0.6441
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document — report states area 58.42 sq.m (property card: 58.53 sq.m); copy supplied under RTI Act 2005"
+ },
+ {
+  "asset": "crops/d08_title.png",
+  "size": [
+   1700,
+   262
+  ],
+  "drive_file": "Csno.51 2008 agreement.pdf",
+  "drive_link": "https://drive.google.com/file/d/1w_09nt4y56b10BNs2FQnbQYLcxFgnv3H/view",
+  "page": 3,
+  "extracted_text": "DEED OF CONVEYANCE ... made and entered into at Mumbai, this 16th day of May 2008 BY AND BETWEEN ...",
+  "scene": "S4 2008",
+  "highlights": [
+   {
+    "name": "date",
+    "box": [
+     0.0132,
+     0.6627,
+     0.5263,
+     0.9759
+    ]
+   },
+   {
+    "name": "title",
+    "box": [
+     0.3553,
+     0.0843,
+     0.7237,
+     0.3012
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/d08_regno.png",
+  "size": [
+   514,
+   291
+  ],
+  "drive_file": "Csno.51 2008 agreement.pdf",
+  "drive_link": "https://drive.google.com/file/d/1w_09nt4y56b10BNs2FQnbQYLcxFgnv3H/view",
+  "page": 3,
+  "extracted_text": "Registration endorsement: बबई-१ / ५१६२ / २००८ (BBE-1 / 5162 / 2008)",
+  "scene": "S4 2008",
+  "highlights": [
+   {
+    "name": "num",
+    "box": [
+     0.05,
+     0.35,
+     0.95,
+     0.975
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/d08_purchaser.png",
+  "size": [
+   1696,
+   443
+  ],
+  "drive_file": "Csno.51 2008 agreement.pdf",
+  "drive_link": "https://drive.google.com/file/d/1w_09nt4y56b10BNs2FQnbQYLcxFgnv3H/view",
+  "page": 3,
+  "extracted_text": "M/s. Supreme India Constructions, a partnership firm ... hereinafter called \"THE PURCHASERS\"",
+  "scene": "S4 2008",
+  "highlights": [
+   {
+    "name": "firm",
+    "box": [
+     0.0985,
+     0.041,
+     0.6364,
+     0.2377
+    ]
+   },
+   {
+    "name": "purch",
+    "box": [
+     0.0152,
+     0.5328,
+     0.303,
+     0.6885
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/d08_consid.png",
+  "size": [
+   1491,
+   483
+  ],
+  "drive_file": "Csno.51 2008 agreement.pdf",
+  "drive_link": "https://drive.google.com/file/d/1w_09nt4y56b10BNs2FQnbQYLcxFgnv3H/view",
+  "page": 5,
+  "extracted_text": "in consideration of the sum of Rs. 2,00,000 (Rupees Two Lakhs only) ... grant, sell, convey and assure unto the Purchasers",
+  "scene": "S4 2008",
+  "highlights": [
+   {
+    "name": "rs",
+    "box": [
+     0.4828,
+     0.1729,
+     0.9741,
+     0.3008
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/d08_page.png",
+  "size": [
+   800,
+   1131
+  ],
+  "drive_file": "Csno.51 2008 agreement.pdf",
+  "drive_link": "https://drive.google.com/file/d/1w_09nt4y56b10BNs2FQnbQYLcxFgnv3H/view",
+  "page": 3,
+  "extracted_text": "Full first page of the Deed of Conveyance (texture card)",
+  "scene": "S4 2008",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ix_3671.png",
+  "size": [
+   1700,
+   441
+  ],
+  "drive_file": "CS NO.51 INDEX 2.png",
+  "drive_link": "https://drive.google.com/file/d/1zqVn1Kro4f1pvXwNjH2uXpML0U9kMgrF/view",
+  "page": 1,
+  "extracted_text": "सूची क्र.2 | दस्त क्रमांक 3671/2021 | सह दु.नि. मुंबई शहर 4 | गाव भायखळा | (1) विलेखाचा प्रकार: असाईनमेंट डीड | (2) मोबदला: 0 | (9) करुन दिल्याचा दिनांक 03/03/2021 | (10) नोंदणी दिनांक 03/03/2021 | (11) 3671/2021",
+  "scene": "S5 2021",
+  "highlights": [
+   {
+    "name": "docno",
+    "box": [
+     0.7093,
+     0.0893,
+     0.8076,
+     0.1624
+    ]
+   },
+   {
+    "name": "type",
+    "box": [
+     0.3034,
+     0.425,
+     0.4073,
+     0.5035
+    ]
+   },
+   {
+    "name": "consid",
+    "box": [
+     0.3034,
+     0.5198,
+     0.3371,
+     0.601
+    ]
+   },
+   {
+    "name": "mv",
+    "box": [
+     0.3034,
+     0.6091,
+     0.3792,
+     0.6849
+    ]
+   },
+   {
+    "name": "dates",
+    "box": [
+     0.3034,
+     0.7417,
+     0.3933,
+     0.9204
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document — rows (7)/(8) with PAN numbers & addresses intentionally excluded; Index-II also records market value Rs 17,85,200"
+ },
+ {
+  "asset": "crops/d21_title.png",
+  "size": [
+   1496,
+   252
+  ],
+  "drive_file": "BOM4-3671-2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1K4ASwyEDw74Q0zY6X_m5vaYdwjMKsf9C/view",
+  "page": 5,
+  "extracted_text": "DEED OF ASSIGNMENT | THIS DEED OF ASSIGNMENT is made at Mumbai this 03rd day of March, 2021",
+  "scene": "S5 2021",
+  "highlights": [
+   {
+    "name": "date",
+    "box": [
+     0.0125,
+     0.6829,
+     0.475,
+     0.9756
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/d21_parties.png",
+  "size": [
+   1403,
+   205
+  ],
+  "drive_file": "BOM4-3671-2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1K4ASwyEDw74Q0zY6X_m5vaYdwjMKsf9C/view",
+  "page": 5,
+  "extracted_text": "M/S. SUPREME INDIA CONSTRUCTION, PAN [blurred] (ASSIGNORS) | M/S. GOLDEN REALTY, PAN [blurred] (ASSIGNEES)",
+  "scene": "S5 2021",
+  "highlights": [
+   {
+    "name": "assignor",
+    "box": [
+     0.0,
+     0.0,
+     0.52,
+     0.32682926829268294
+    ]
+   },
+   {
+    "name": "assignee",
+    "box": [
+     0.0,
+     0.6682926829268293,
+     0.36,
+     1.0
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document — PAN numbers blurred (2 tokens)"
+ },
+ {
+  "asset": "crops/d21_recital.png",
+  "size": [
+   1403,
+   466
+  ],
+  "drive_file": "BOM4-3671-2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1K4ASwyEDw74Q0zY6X_m5vaYdwjMKsf9C/view",
+  "page": "5-6",
+  "extracted_text": "(i) The immoveable property bearing C.S. No.51 of Byculla Division admeasuring about 70 Sq.Yds. i.e. 58.53 Sq. Mrs. or thereabout is Lease hold tenure; as per Property Card Lease date 31/07/1875 commencing from 01-05-1874 for the term of 99 years is mentioned. No document is available. The said term has been expired.",
+  "scene": "S5 recital",
+  "highlights": [
+   {
+    "name": "leasehold",
+    "box": [
+     0.09,
+     0.48357902593767466,
+     1.0,
+     0.5895689494308637
+    ]
+   },
+   {
+    "name": "expired",
+    "box": [
+     0.4,
+     0.8477485996944789,
+     0.78,
+     0.9602822433985596
+    ]
+   },
+   {
+    "name": "nodoc",
+    "box": [
+     0.02,
+     0.8477485996944789,
+     0.4,
+     0.9602822433985596
+    ]
+   }
+  ],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_01.png",
+  "size": [
+   900,
+   250
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 1,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_02.png",
+  "size": [
+   900,
+   245
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 2,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_03.png",
+  "size": [
+   900,
+   250
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 3,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_04.png",
+  "size": [
+   900,
+   249
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 4,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_05.png",
+  "size": [
+   900,
+   250
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 5,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_06.png",
+  "size": [
+   900,
+   250
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 6,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_07.png",
+  "size": [
+   900,
+   250
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 7,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_08.png",
+  "size": [
+   900,
+   244
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 8,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_09.png",
+  "size": [
+   900,
+   249
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 9,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_10.png",
+  "size": [
+   900,
+   248
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 10,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_11.png",
+  "size": [
+   900,
+   250
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 11,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_12.png",
+  "size": [
+   900,
+   247
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 12,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ },
+ {
+  "asset": "crops/ten_13.png",
+  "size": [
+   900,
+   249
+  ],
+  "drive_file": "Csno 51 tenent registration 2021.pdf",
+  "drive_link": "https://drive.google.com/file/d/1QaqH5PCrUGQgaCnAYLw7AzkpLU4W-z8q/view",
+  "page": 13,
+  "extracted_text": "Index-II (सूची क्र.2), C.T.S. 51 Byculla, document type भाडेपट्टा / भाडेपट्ट्याचे हस्तांतरणपत्र",
+  "scene": "S6 tenancy",
+  "highlights": [],
+  "verification": "VERIFIED against original document"
+ }
+]

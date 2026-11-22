@@ -1,0 +1,6 @@
+assets/raw/
+assets/pages/
+assets/hi/
+build/
+__pycache__/
+*.pyc
