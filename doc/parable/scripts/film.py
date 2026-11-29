@@ -22,11 +22,13 @@ import cv2
 import ghibli as g
 import backgrounds as B
 import characters as C
+import styles as ST
 
 W, H, FPS = 854, 480, 24
 PW, PH = 1240, 700
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CUES = json.load(open(os.path.join(ROOT, "timing", "cues.json")))
+STYLE = ST.STYLES["painted"]
 DUR = CUES["duration"]
 
 
@@ -84,7 +86,8 @@ def person(key, rig, w, h, frame="bust"):
     if k not in _pcache:
         if len(_pcache) > 900:
             _pcache.clear()
-        _pcache[k] = C.draw_person(C.CAST[key], rig, w, h, frame=frame)
+        rgb, a = C.draw_person(C.CAST[key], rig, w, h, frame=frame)
+        _pcache[k] = (STYLE.char(rgb, a), a)
     return _pcache[k]
 
 
@@ -213,10 +216,12 @@ def shot_pasture(t, u):
     img = PLATES["pasture"].render(W, H, cx, cy, z)
     cw, ch = int(W * 0.50), int(H * 0.62)
     crgb, ca = C.draw_cow(cw, ch, head_dip=0.10 + 0.08 * np.sin(t * 0.7))
+    crgb = STYLE.char(crgb, ca)
     place(img, crgb, ca, 0.355, 0.585)
     kw, kh = int(W * 0.34), int(H * 0.42)
     krgb, ka = C.draw_cow(kw, kh, calf=True, body="#f6efe3", patch="#8a7664",
                           head_dip=0.16 + 0.06 * np.sin(t * 1.1 + 1.0))
+    krgb = STYLE.char(krgb, ka)
     place(img, krgb, ka, 0.650, 0.695)
     img += g.light_shaft(H, W, origin=(0.18, 0.14), angle_deg=52, spread=0.15,
                          length=1.6, strength=0.16, color="#ffe9bf")
@@ -290,15 +295,20 @@ def subtitle(img, t):
     if fade <= 0.01:
         return img
     items = [{"text": c["text"], "y": 0.885, "size": 21, "max_w": 0.86,
-              "color": "#fff3dc" if c["who"] == "narr" else "#ffe2ab",
-              "bold": c["who"] != "narr", "alpha": fade}]
+              "color": STYLE.sub_fg if c["who"] == "narr" else STYLE.sub_hi,
+              "bold": c["who"] != "narr", "alpha": fade,
+              "shadow": STYLE.sub_dark_band}]
     if c["who"] != "narr":
         items.append({"text": NAMES.get(c["who"], ""), "y": 0.815, "size": 14,
-                      "color": "#cbb68f", "alpha": fade * 0.9})
+                      "color": STYLE.sub_name_col, "alpha": fade * 0.9,
+                      "shadow": STYLE.sub_dark_band})
     band = np.zeros((H, W), np.float32)
     band[int(H * 0.76):, :] = 1.0
     band = g.blur(band, 16) * 0.38 * fade
-    img = img * (1 - band[..., None] * 0.85)
+    if STYLE.sub_dark_band:
+        img = img * (1 - band[..., None] * 0.85)
+    else:
+        img = np.clip(img + band[..., None] * 0.92, 0, 1)
     tr, ta = g.text_layer(W, H, items)
     return np.clip(g.over(img, tr, ta), 0, 1)
 
@@ -312,10 +322,7 @@ def render_frame(t):
     sname, a, b, fn = shot
     u = float(np.clip((t - a) / max(b - a, 1e-6), 0, 1))
     img = fn(t, u)
-    img = g.bloom(img, thresh=0.80, sigma=15, strength=0.26)
-    img = g.paper(img, strength=0.040)
-    img = g.grade(img, amount=0.20)
-    img = g.vignette(img, strength=0.24)
+    img = STYLE.frame(img, t)
     img = subtitle(img, t)
     img = g.grain(img, t, strength=0.010)
     fin = 0.9
@@ -332,7 +339,30 @@ def main():
     ap.add_argument("--t1", type=float, default=None)
     ap.add_argument("--still", type=float, default=None)
     ap.add_argument("--out", default=os.path.join(ROOT, "build", "video.mp4"))
+    ap.add_argument("--style", default="painted", choices=sorted(ST.STYLES))
+    ap.add_argument("--sheet", action="store_true",
+                    help="contact sheet of every style at --times")
+    ap.add_argument("--times", default="2,16,36,45,58")
     args = ap.parse_args()
+
+    global STYLE
+    STYLE = ST.STYLES[args.style]
+
+    if args.sheet:
+        times = [float(x) for x in args.times.split(",")]
+        rows = []
+        for key in ("painted", "shadow", "woodcut", "ink", "sepia", "blueprint"):
+            STYLE = ST.STYLES[key]
+            _pcache.clear()
+            cells = [render_frame(tt) for tt in times]
+            lab, la = g.text_layer(W, H, [{"text": STYLE.name, "x": 0.03, "y": 0.09, "size": 19,
+                                           "color": "#ffffff", "align": "l", "bold": True}])
+            cells[0] = g.over(cells[0], lab, la)
+            rows.append(np.hstack([g.to_bgr8(c) for c in cells]))
+            print("  sheet:", key, flush=True)
+        cv2.imwrite(args.out.replace(".mp4", "_sheet.png"), np.vstack(rows))
+        print("sheet ->", args.out.replace(".mp4", "_sheet.png"))
+        return
 
     if args.still is not None:
         cv2.imwrite(args.out.replace(".mp4", ".png"), g.to_bgr8(render_frame(args.still)))
