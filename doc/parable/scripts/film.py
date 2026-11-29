@@ -29,6 +29,12 @@ PW, PH = 1240, 700
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CUES = json.load(open(os.path.join(ROOT, "timing", "cues.json")))
 STYLE = ST.STYLES["painted"]
+DIAG = False      # diagnostic pass: no grain, no dust, so a measurement sees
+                  # the picture instead of the noise laid over it
+
+
+def dust(*a, **k):
+    return 0.0 if DIAG else g.dust(*a, **k)
 DUR = CUES["duration"]
 
 
@@ -147,7 +153,7 @@ def shot_meeting_wide(t, u):
     img = P.render(W, H, cx, cy, z, first=2, base=img)
     img += g.light_shaft(H, W, origin=(0.17, 0.18), angle_deg=58, spread=0.13,
                          length=1.4, strength=0.26, color="#ffe3b0")
-    img += g.dust(H, W, t, n=70, strength=0.42, region=(0.05, 0.75, 0.05, 0.85))
+    img += dust(H, W, t, n=70, strength=0.42, region=(0.05, 0.75, 0.05, 0.85))
     return np.clip(img, 0, 1)
 
 
@@ -167,7 +173,7 @@ def shot_meeting_cu(t, u, key, idx):
     place(img, rgb, a, 0.50 + 0.03 * np.sin(u * 3.1), 0.66)
     img += g.light_shaft(H, W, origin=(0.12, 0.10), angle_deg=62, spread=0.17,
                          length=1.3, strength=0.22, color="#ffe3b0")
-    img += g.dust(H, W, t, n=45, strength=0.5)
+    img += dust(H, W, t, n=45, strength=0.5)
     return np.clip(img, 0, 1)
 
 
@@ -183,7 +189,21 @@ def shot_door(t, u, mood, year):
     rig = C.Rig(blink=0.0, turn=0.0, tilt=0.0, breathe=(t * 0.18) % 1.0, eyes="closed")
     rgb, a = person("nasir", rig, int(W * 0.30), int(H * 1.05), "half")
     dark = {"evening": 0.20, "rain": 0.15, "night": 0.10}[mood]
-    place(img, rgb * dark, a, 0.255 + 0.012 * np.sin(u * 2.0), 0.74)
+    px = 0.255 + 0.012 * np.sin(u * 2.0)
+    place(img, rgb * dark, a, px, 0.74)
+    # two knocks per visit: a real, local picture event, and the door stays shut
+    for k0 in (0.18, 0.58):
+        kk = (u - k0) / 0.16
+        if 0.0 <= kk <= 1.0:
+            swing = np.sin(kk * np.pi * 3.0) * (1 - kk)
+            arm = np.zeros((H, W), np.float32)
+            sx, sy = int(W * (px + 0.055)), int(H * 0.70)
+            ex = int(W * (px + 0.165 + 0.020 * swing))
+            ey = int(H * (0.50 - 0.015 * swing))
+            cv2.line(arm, (sx, sy), (ex, ey), 1.0, max(4, int(H * 0.042)))
+            cv2.circle(arm, (ex, ey), int(H * 0.028), 1.0, -1)
+            img = g.over(img, np.zeros_like(img) + g.hex_rgb("#2a211c") * dark * 4.0,
+                         g.blur(arm, 1.1) * 0.95)
     if mood == "rain":
         rng = np.random.default_rng(int(t * 24))
         streak = np.zeros((H, W), np.float32)
@@ -197,12 +217,61 @@ def shot_door(t, u, mood, year):
     return np.clip(g.over(img, tr, ta), 0, 1)
 
 
-def shot_site(t, u):
-    cam = g.Camera([(0.0, 0.50, 0.80, 1.16), (1.0, 0.52, 0.30, 1.02)])
+_slab_cache: dict = {}
+
+
+def new_slabs(count: int):
+    """Concrete slabs poured onto the top of the frame's tower.
+
+    The FSI beat was a camera tilt over a still picture, which is exactly what
+    the dwell gate rejects. Now the thing the narration is talking about —
+    floors the plot did not have — appears while it is said.
+    """
+    if count not in _slab_cache:
+        from PIL import Image as _I, ImageDraw as _D
+        im = _I.new("RGBA", (PW, PH), (0, 0, 0, 0))
+        d = _D.Draw(im)
+        tx0, tx1 = int(PW * 0.30), int(PW * 0.62)
+        for i in range(count):
+            y = int(PH * (0.125 + i * 0.098))
+            d.rectangle([tx0 - 6, y, tx1 + 6, y + int(PH * 0.016)], fill=(176, 172, 162, 255))
+            d.rectangle([tx0, y + int(PH * 0.016), tx1, y + int(PH * 0.094)], fill=(196, 192, 182, 255))
+            for k in range(1, 9):
+                x = tx0 + k * (tx1 - tx0) // 9
+                d.line([x, y, x, y + int(PH * 0.094)], fill=(150, 146, 137, 255), width=2)
+        arr = np.asarray(im, np.float32) / 255.0
+        _slab_cache[count] = (arr[..., :3], g.blur(arr[..., 3], 0.7))
+    return _slab_cache[count]
+
+
+def shot_site(t, u, close=False):
+    cam = (g.Camera([(0.0, 0.47, 0.38, 1.30), (1.0, 0.52, 0.26, 1.46)]) if close
+           else g.Camera([(0.0, 0.50, 0.82, 1.16), (1.0, 0.51, 0.44, 1.04)]))
     cx, cy, z = cam.at(u)
     img = PLATES["site"].render(W, H, cx, cy, z)
+    # three slabs are poured while the narration says the plot got new FSI
+    pours = (0.10, 0.44, 0.78) if not close else (0.12, 0.46, 0.80)
+    base = 0 if not close else 3
+    done = [p for p in pours if u >= p]
+    count = base + len(done)
+    if count:
+        # with no new pour this frame the standing slabs are already settled
+        drop = float(np.clip((u - max(done)) / 0.055, 0, 1)) if done else 1.0
+        srgb, sa = new_slabs(count)
+        off = (1 - g.ease(drop, "out")) * 0.022
+        img = g.over(img, g.sample(srgb, W, H, cx, cy - off, z, depth=1.0),
+                     g.sample(sa, W, H, cx, cy - off, z, depth=1.0) * min(1.0, drop * 3 + 0.25))
+    hook = 0.07 + 0.26 * (0.5 - 0.5 * np.cos(u * 4.2))       # the crane lowers
     img += g.light_shaft(H, W, origin=(0.84, 0.10), angle_deg=128, spread=0.12,
                          length=1.5, strength=0.20, color="#ffe4b4")
+    hk = np.zeros((H, W), np.float32)
+    hx = int(W * (0.655 - (cx - 0.5) * 0.9))
+    sway = int(W * 0.012 * np.sin(u * 5.0))
+    cv2.line(hk, (hx, 0), (hx + sway, int(H * hook)), 1.0, 2)
+    cv2.rectangle(hk, (hx + sway - 16, int(H * hook)), (hx + sway + 16, int(H * hook) + 20), 1.0, -1)
+    img = g.over(img, np.zeros_like(img) + g.hex_rgb("#6f6a58"), g.blur(hk, 0.7))
+    if close:
+        return np.clip(img, 0, 1)
     al = float(np.clip((u - 0.18) * 4, 0, 1) * np.clip((1 - u) * 6, 0, 1))
     tr, ta = g.text_layer(W, H, [
         {"text": "2019", "x": 0.14, "y": 0.16, "size": 40, "color": "#fff0d2", "bold": True, "align": "l", "alpha": al},
@@ -210,22 +279,38 @@ def shot_site(t, u):
     return np.clip(g.over(img, tr, ta), 0, 1)
 
 
-def shot_pasture(t, u):
-    cam = g.Camera([(0.0, 0.46, 0.56, 1.04), (1.0, 0.54, 0.52, 1.16)])
+def shot_pasture(t, u, close=False):
+    cam = (g.Camera([(0.0, 0.44, 0.60, 1.42), (1.0, 0.47, 0.57, 1.56)]) if close
+           else g.Camera([(0.0, 0.46, 0.56, 1.04), (1.0, 0.52, 0.53, 1.14)]))
     cx, cy, z = cam.at(u)
     img = PLATES["pasture"].render(W, H, cx, cy, z)
+    # The shot used to be a camera move over a still picture, which the dwell
+    # gate rejects. Now it carries the beat the narration is on: the cow is
+    # grazing, the calf walks to her, and she lifts her head.
+    # Four beats, overlapping, so no stretch of the shot is carried by the
+    # camera alone: the calf walks in, lowers its head, the cow looks up, and
+    # then she steps across to stand over it.
+    look_up = g.ease(float(np.clip((u - (0.50 if close else 0.60)) / 0.20, 0, 1)), "out")
+    step = g.ease(float(np.clip((u - 0.72) / 0.24, 0, 1)), "inout") if close else 0.0
     cw, ch = int(W * 0.50), int(H * 0.62)
-    crgb, ca = C.draw_cow(cw, ch, head_dip=0.10 + 0.08 * np.sin(t * 0.7))
+    crgb, ca = C.draw_cow(cw, ch, head_dip=(0.42 + 0.07 * np.sin(t * 0.7)) * (1 - look_up),
+                          tilt=step * (1 - step) * 4.0 * np.sin(t * 6.4))
     crgb = STYLE.char(crgb, ca)
-    place(img, crgb, ca, 0.355, 0.585)
+    place(img, crgb, ca, 0.355 + 0.052 * step,
+          0.585 + (1.0 - abs(step * 2 - 1)) * 0.008 * np.sin(t * 6.4))
+    walk = g.ease(float(np.clip(u / (0.28 if close else 0.46), 0, 1)), "inout")
+    kx = (0.82 - 0.17 * walk) if close else (0.88 - 0.23 * walk)
+    bob = (1.0 - abs(walk * 2 - 1)) * 0.010 * np.sin(t * 7.6)
+    nurse = g.ease(float(np.clip((u - 0.30) / 0.22, 0, 1)), "out") if close else 0.0
     kw, kh = int(W * 0.34), int(H * 0.42)
     krgb, ka = C.draw_cow(kw, kh, calf=True, body="#f6efe3", patch="#8a7664",
-                          head_dip=0.16 + 0.06 * np.sin(t * 1.1 + 1.0))
+                          head_dip=0.08 + 0.20 * walk + 0.50 * nurse + 0.05 * np.sin(t * 1.1 + 1.0),
+                          tilt=(1.0 - walk) * 2.2 * np.sin(t * 7.6))
     krgb = STYLE.char(krgb, ka)
-    place(img, krgb, ka, 0.650, 0.695)
+    place(img, krgb, ka, kx, 0.695 + bob)
     img += g.light_shaft(H, W, origin=(0.18, 0.14), angle_deg=52, spread=0.15,
                          length=1.6, strength=0.16, color="#ffe9bf")
-    img += g.dust(H, W, t, n=55, strength=0.35, region=(0.1, 0.9, 0.3, 0.9))
+    img += dust(H, W, t, n=55, strength=0.35, region=(0.1, 0.9, 0.3, 0.9))
     return np.clip(img, 0, 1)
 
 
@@ -276,8 +361,15 @@ def build_shots():
                   lambda t, u, m=m, yr=yr: shot_door(t, u, m, yr)))
     site_cues = [x for x in CUES["cues"] if x["shot"] == "site"]
     past_cues = [x for x in CUES["cues"] if x["shot"] == "pasture"]
-    s.append(("site", bounds[-1], past_cues[0]["t0"] - 0.45, shot_site))
-    s.append(("pasture", past_cues[0]["t0"] - 0.45, past_cues[-1]["t1"] + 0.35, shot_pasture))
+    site_a = bounds[-1]
+    site_end = past_cues[0]["t0"] - 0.45
+    site_cut = site_a + (site_end - site_a) * 0.52
+    s.append(("site_wide", site_a, site_cut, shot_site))
+    s.append(("site_close", site_cut, site_end, lambda t, u: shot_site(t, u, close=True)))
+    past_end = past_cues[-1]["t1"] + 0.35
+    past_cut = past_cues[-1]["t0"] - 0.25
+    s.append(("pasture_wide", site_end, past_cut, shot_pasture))
+    s.append(("pasture_close", past_cut, past_end, lambda t, u: shot_pasture(t, u, close=True)))
     s.append(("title", past_cues[-1]["t1"] + 0.35, DUR, shot_title))
     return s
 
@@ -324,7 +416,8 @@ def render_frame(t):
     img = fn(t, u)
     img = STYLE.frame(img, t)
     img = subtitle(img, t)
-    img = g.grain(img, t, strength=0.010)
+    if not DIAG:
+        img = g.grain(img, t, strength=0.010)
     fin = 0.9
     if t < fin:
         img *= t / fin

@@ -286,8 +286,21 @@ def main():
         place(resample(kal, f), g_, "seth", "कल आ जाओ।", after=0.55 + i * 0.25, shot="door")
     place(narr[5], 1.0, "narr", NTEXT[5], after=0.40, shot="site")
     place(zameen, 1.0, "seth", "ज़मीन तो मेरे नाम पर है।", after=0.85, shot="site")
-    for i in range(6, len(narr)):
-        place(narr[i], 1.0, "narr", NTEXT[min(i, len(NTEXT) - 1)], after=0.35, shot="pasture")
+    # The closing paragraph is two sentences and wrapped to two caption lines,
+    # which breaks the one-line limit. Split it at its own pause so each cue is
+    # a whole thought that starts on its own first spoken word.
+    tail = narr[6] if len(narr) > 6 else None
+    if tail is not None:
+        halves = split_on_silence(tail, groups=2)
+        texts = ["क़ानून इसका जवाब डेढ़ सौ साल पहले दे चुका है।",
+                 "गाय अमानत में रखी जाए, और बछड़ा जन्मे — तो बछड़ा भी मालिक का है।"]
+        if len(halves) == 2:
+            for h, txt in zip(halves, texts):
+                place(h, 1.0, "narr", txt, after=0.12, shot="pasture")
+        else:
+            place(tail, 1.0, "narr", texts[0] + " " + texts[1], after=0.35, shot="pasture")
+    for i in range(7, len(narr)):
+        place(narr[i], 1.0, "narr", NTEXT[-1], after=0.35, shot="pasture")
 
     total = t + 4.2
     n = int(SR * total)
